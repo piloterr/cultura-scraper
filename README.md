@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Cultura Product API](#cultura-product-api) | `/v2/cultura/product` | 2 | Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording. |
-| [Cultura Search API](#cultura-search-api) | `/v2/cultura/search` | 2 | Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link. |
+| [Cultura Product API](#cultura-product-api) | `/v2/cultura/product` | 200 | Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording. |
+| [Cultura Search API](#cultura-search-api) | `/v2/cultura/search` | 200 | Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording.
 
-`GET | POST https://api.piloterr.com/v2/cultura/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/cultura/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -213,7 +213,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link.
 
-`GET | POST https://api.piloterr.com/v2/cultura/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/cultura/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -414,7 +414,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/cultura/product` **2**, `/v2/cultura/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/cultura/product` **200**, `/v2/cultura/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Cultura API return?
 
