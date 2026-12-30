@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Cultura Scraper API by Piloterr – scrape Cultura data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cultura-scraper"><img src="images/banner.png" alt="Cultura Scraper API by Piloterr – scrape Cultura data as JSON" width="100%"></a>
 </p>
 
 # Cultura Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=cultura-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Cultura Scraper API** lets you extract public data from Cultura as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Cultura Product API** — Read one Cultura product from its URL or SKU.
-- **Cultura Search API** — Search Cultura by keyword and page through books, games, and culture products.
+- **Cultura Product API** — Get one Cultura product from its page URL: name, EAN, SKU, price, availability, seller, condition, images, contributors and breadcrumbs.
+- **Cultura Search API** — Search Cultura by keyword or search link and get one page of products: title, author or brand, price, availability, offers and product link.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Cultura Product API](#cultura-product-api) | `/v2/cultura/product` | 200 | Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording. |
-| [Cultura Search API](#cultura-search-api) | `/v2/cultura/search` | 200 | Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link. |
+| [Cultura Product API](#cultura-product-api) | `/v2/cultura/product` | 200 | Get one Cultura product from its page URL |
+| [Cultura Search API](#cultura-search-api) | `/v2/cultura/search` | 200 | Search Cultura by keyword or search link and get one page of products |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=cultura-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Cultura Product API
 
-Read one Cultura product from its URL or SKU. You get price, EAN, seller, condition, and stock wording.
+Get one Cultura product from its page URL: name, EAN, SKU, price, availability, seller, condition, images, contributors and breadcrumbs.
 
 `GET | POST https://api.piloterr.com/v2/cultura/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Cultura product from its URL or SKU. You get price, EAN, seller, condit
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Link of the Cultura product page. |
+| `query` | string | ✅ | URL of a cultura.com product page. A search link, a SKU or an EAN returns 400. |
 
 ### Python example
 
@@ -186,32 +186,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ean` | string |  |
-| `sku` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `badge` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | number |  |
-| `images` | string[] |  |
-| `seller` | string |  |
-| `currency` | string |  |
-| `condition` | string |  |
-| `breadcrumbs[]` | object[] |  |
+| `ean` | string | EAN barcode of the product. |
+| `sku` | string | Cultura product number. |
+| `url` | string | URL of the product page. |
+| `name` | string | Product title. |
+| `badge` | string | Label shown at the top of the page, such as Coup de cœur. |
+| `brand` | string | Brand, or the main author for a book. |
+| `image` | string | URL of the main image. |
+| `price` | number | Price in euros. |
+| `images` | string[] | URLs of the product images. |
+| `seller` | string | Who sells and ships the product. |
+| `currency` | string | Currency of the price, EUR. |
+| `condition` | string | Condition of the item as written on the page, such as Neuf. |
+| `breadcrumbs[]` | object[] | Category path, each with name and url. |
 | `breadcrumbs[].url` | string |  |
 | `breadcrumbs[].name` | string |  |
-| `description` | string |  |
-| `availability` | string |  |
-| `contributors[]` | object[] |  |
+| `description` | string | Product description. |
+| `availability` | string | Stock wording of the page, in French. |
+| `contributors[]` | object[] | People credited, each with name and role. |
 | `contributors[].name` | string |  |
 | `contributors[].role` | string |  |
-| `price_display` | string |  |
-| `favorite_count` | integer |  |
+| `price_display` | string | Price written the French way, with the euro sign. |
+| `favorite_count` | integer | Number of Coup de cœur picks shown on the page. |
 
 ## Cultura Search API
 
-Search Cultura by keyword and page through books, games, and culture products. Cards include title, price, availability, and the product link.
+Search Cultura by keyword or search link and get one page of products: title, author or brand, price, availability, offers and product link.
 
 `GET | POST https://api.piloterr.com/v2/cultura/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -219,8 +219,8 @@ Search Cultura by keyword and page through books, games, and culture products. C
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Words to search for on Cultura, or the search page link. |
-| `page` | number | — | Page number, starting at 1. For example, 2 returns the next page of results. |
+| `query` | string | ✅ | Words to search for on Cultura, or the link of a search results page. |
+| `page` | number | — | Page number, starting at 1. When query is a search link, a number above 1 replaces the page in that link. |
 
 ### Python example
 
@@ -346,7 +346,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards: position, sku, name, brand (author for books), url, image, price, price_display, currency, availability, badge, rating, review_count and new or u |
 | `results[].sku` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -366,7 +366,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].used_offers_price` | null |  |
 | `results[].new_offers_price_display` | null |  |
 | `results[].used_offers_price_display` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (link of the following page, or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -399,7 +399,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Cultura plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Cultura plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=cultura-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -415,7 +415,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/cultura/product` **200**, `/v2/cultura/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/cultura/product` **200**, `/v2/cultura/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=cultura-scraper) for plans.
 
 ### What data does the Cultura API return?
 
@@ -458,20 +458,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=cultura-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=cultura-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cultura-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=cultura-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Cultura is a trademark of its respective owner. This repository is not affiliated with or endorsed by Cultura. Examples are released under the MIT license.</sub>
